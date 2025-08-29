@@ -1,11 +1,11 @@
 ol.proj.proj4.register(proj4);
-//ol.proj.get("EPSG:3857").setExtent([-9880183.135430, -3816505.982099, -2160543.806231, 748433.853541]);
+//ol.proj.get("EPSG:3857").setExtent([-7347496.075980, -3071112.153325, -3487676.411380, 286033.322396]);
 var wms_layers = [];
 
 
         var lyr_GoogleHybrid_0 = new ol.layer.Tile({
             'title': 'Google Hybrid',
-            'opacity': 0.300000,
+            'opacity': 0.500000,
             
             
             source: new ol.source.XYZ({
@@ -13,160 +13,194 @@ var wms_layers = [];
                 url: 'http://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}'
             })
         });
-var format_BRASILREGIOES_1 = new ol.format.GeoJSON();
-var features_BRASILREGIOES_1 = format_BRASILREGIOES_1.readFeatures(json_BRASILREGIOES_1, 
+var format_linhas_1 = new ol.format.GeoJSON();
+var features_linhas_1 = format_linhas_1.readFeatures(json_linhas_1, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_BRASILREGIOES_1 = new ol.source.Vector({
+var jsonSource_linhas_1 = new ol.source.Vector({
     attributions: ' ',
 });
-jsonSource_BRASILREGIOES_1.addFeatures(features_BRASILREGIOES_1);
-var lyr_BRASILREGIOES_1 = new ol.layer.Vector({
+jsonSource_linhas_1.addFeatures(features_linhas_1);
+var lyr_linhas_1 = new ol.layer.Vector({
                 declutter: false,
-                source:jsonSource_BRASILREGIOES_1, 
-                style: style_BRASILREGIOES_1,
-                popuplayertitle: 'BRASIL.REGIOES',
-                interactive: false,
-    title: 'BRASIL.REGIOES<br />\
-    <img src="styles/legend/BRASILREGIOES_1_0.png" /> CENTRO-OESTE<br />\
-    <img src="styles/legend/BRASILREGIOES_1_1.png" /> NORDESTE<br />\
-    <img src="styles/legend/BRASILREGIOES_1_2.png" /> NORTE<br />\
-    <img src="styles/legend/BRASILREGIOES_1_3.png" /> SUDESTE<br />\
-    <img src="styles/legend/BRASILREGIOES_1_4.png" /> SUL<br />' });
-var format_BRASILUF_2 = new ol.format.GeoJSON();
-var features_BRASILUF_2 = format_BRASILUF_2.readFeatures(json_BRASILUF_2, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_BRASILUF_2 = new ol.source.Vector({
-    attributions: ' ',
-});
-jsonSource_BRASILUF_2.addFeatures(features_BRASILUF_2);
-var lyr_BRASILUF_2 = new ol.layer.Vector({
-                declutter: false,
-                source:jsonSource_BRASILUF_2, 
-                style: style_BRASILUF_2,
-                popuplayertitle: 'BRASIL.UF',
-                interactive: false,
-    title: 'BRASIL.UF<br />\
-    <img src="styles/legend/BRASILUF_2_0.png" /> AC<br />\
-    <img src="styles/legend/BRASILUF_2_1.png" /> AL<br />\
-    <img src="styles/legend/BRASILUF_2_2.png" /> AP<br />\
-    <img src="styles/legend/BRASILUF_2_3.png" /> AM<br />\
-    <img src="styles/legend/BRASILUF_2_4.png" /> BA<br />\
-    <img src="styles/legend/BRASILUF_2_5.png" /> CE<br />\
-    <img src="styles/legend/BRASILUF_2_6.png" /> DF<br />\
-    <img src="styles/legend/BRASILUF_2_7.png" /> ES<br />\
-    <img src="styles/legend/BRASILUF_2_8.png" /> GO<br />\
-    <img src="styles/legend/BRASILUF_2_9.png" /> MA<br />\
-    <img src="styles/legend/BRASILUF_2_10.png" /> MT<br />\
-    <img src="styles/legend/BRASILUF_2_11.png" /> MS<br />\
-    <img src="styles/legend/BRASILUF_2_12.png" /> MG<br />\
-    <img src="styles/legend/BRASILUF_2_13.png" /> PA<br />\
-    <img src="styles/legend/BRASILUF_2_14.png" /> PB<br />\
-    <img src="styles/legend/BRASILUF_2_15.png" /> PR<br />\
-    <img src="styles/legend/BRASILUF_2_16.png" /> PE<br />\
-    <img src="styles/legend/BRASILUF_2_17.png" /> PI<br />\
-    <img src="styles/legend/BRASILUF_2_18.png" /> RJ<br />\
-    <img src="styles/legend/BRASILUF_2_19.png" /> RN<br />\
-    <img src="styles/legend/BRASILUF_2_20.png" /> RS<br />\
-    <img src="styles/legend/BRASILUF_2_21.png" /> RO<br />\
-    <img src="styles/legend/BRASILUF_2_22.png" /> RR<br />\
-    <img src="styles/legend/BRASILUF_2_23.png" /> SC<br />\
-    <img src="styles/legend/BRASILUF_2_24.png" /> SP<br />\
-    <img src="styles/legend/BRASILUF_2_25.png" /> SE<br />\
-    <img src="styles/legend/BRASILUF_2_26.png" /> TO<br />' });
-var format_INS_SAGE_ELETRONORTE_3 = new ol.format.GeoJSON();
-var features_INS_SAGE_ELETRONORTE_3 = format_INS_SAGE_ELETRONORTE_3.readFeatures(json_INS_SAGE_ELETRONORTE_3, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_INS_SAGE_ELETRONORTE_3 = new ol.source.Vector({
-    attributions: ' ',
-});
-jsonSource_INS_SAGE_ELETRONORTE_3.addFeatures(features_INS_SAGE_ELETRONORTE_3);
-var lyr_INS_SAGE_ELETRONORTE_3 = new ol.layer.Vector({
-                declutter: false,
-                source:jsonSource_INS_SAGE_ELETRONORTE_3, 
-                style: style_INS_SAGE_ELETRONORTE_3,
-                popuplayertitle: 'INS_SAGE_ELETRONORTE',
+                source:jsonSource_linhas_1, 
+                style: style_linhas_1,
+                popuplayertitle: 'linhas',
                 interactive: true,
-    title: 'INS_SAGE_ELETRONORTE<br />\
-    <img src="styles/legend/INS_SAGE_ELETRONORTE_3_0.png" /> 23<br />\
-    <img src="styles/legend/INS_SAGE_ELETRONORTE_3_1.png" /> 28<br />\
-    <img src="styles/legend/INS_SAGE_ELETRONORTE_3_2.png" /> 31<br />' });
-var format_INS_SAGE_CHESF_4 = new ol.format.GeoJSON();
-var features_INS_SAGE_CHESF_4 = format_INS_SAGE_CHESF_4.readFeatures(json_INS_SAGE_CHESF_4, 
+    title: 'linhas<br />\
+    <img src="styles/legend/linhas_1_0.png" /> 230 kV<br />\
+    <img src="styles/legend/linhas_1_1.png" /> 345 kV<br />\
+    <img src="styles/legend/linhas_1_2.png" /> 440 kV<br />\
+    <img src="styles/legend/linhas_1_3.png" /> 500 kV<br />\
+    <img src="styles/legend/linhas_1_4.png" /> 525 kV<br />\
+    <img src="styles/legend/linhas_1_5.png" /> 600 kV<br />\
+    <img src="styles/legend/linhas_1_6.png" /> 765 kV<br />\
+    <img src="styles/legend/linhas_1_7.png" /> 800 kV<br />' });
+var format_rede25subs_2 = new ol.format.GeoJSON();
+var features_rede25subs_2 = format_rede25subs_2.readFeatures(json_rede25subs_2, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_INS_SAGE_CHESF_4 = new ol.source.Vector({
+var jsonSource_rede25subs_2 = new ol.source.Vector({
     attributions: ' ',
 });
-jsonSource_INS_SAGE_CHESF_4.addFeatures(features_INS_SAGE_CHESF_4);
-var lyr_INS_SAGE_CHESF_4 = new ol.layer.Vector({
+jsonSource_rede25subs_2.addFeatures(features_rede25subs_2);
+cluster_rede25subs_2 = new ol.source.Cluster({
+  distance: 30,
+  source: jsonSource_rede25subs_2
+});
+var lyr_rede25subs_2 = new ol.layer.Vector({
                 declutter: false,
-                source:jsonSource_INS_SAGE_CHESF_4, 
-                style: style_INS_SAGE_CHESF_4,
-                popuplayertitle: 'INS_SAGE_CHESF',
+                source:cluster_rede25subs_2, 
+                style: style_rede25subs_2,
+                popuplayertitle: 'rede25 — subs',
                 interactive: true,
-    title: 'INS_SAGE_CHESF<br />\
-    <img src="styles/legend/INS_SAGE_CHESF_4_0.png" /> 23<br />\
-    <img src="styles/legend/INS_SAGE_CHESF_4_1.png" /> 28<br />\
-    <img src="styles/legend/INS_SAGE_CHESF_4_2.png" /> 30<br />\
-    <img src="styles/legend/INS_SAGE_CHESF_4_3.png" /> 31<br />' });
-var format_INSSAGEFURNAS_5 = new ol.format.GeoJSON();
-var features_INSSAGEFURNAS_5 = format_INSSAGEFURNAS_5.readFeatures(json_INSSAGEFURNAS_5, 
+                title: '<img src="styles/legend/rede25subs_2.png" /> rede25 — subs'
+            });
+var format_sindatsubs_3 = new ol.format.GeoJSON();
+var features_sindatsubs_3 = format_sindatsubs_3.readFeatures(json_sindatsubs_3, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_INSSAGEFURNAS_5 = new ol.source.Vector({
+var jsonSource_sindatsubs_3 = new ol.source.Vector({
     attributions: ' ',
 });
-jsonSource_INSSAGEFURNAS_5.addFeatures(features_INSSAGEFURNAS_5);
-var lyr_INSSAGEFURNAS_5 = new ol.layer.Vector({
+jsonSource_sindatsubs_3.addFeatures(features_sindatsubs_3);
+var lyr_sindatsubs_3 = new ol.layer.Vector({
                 declutter: false,
-                source:jsonSource_INSSAGEFURNAS_5, 
-                style: style_INSSAGEFURNAS_5,
-                popuplayertitle: 'INS SAGE FURNAS',
+                source:jsonSource_sindatsubs_3, 
+                style: style_sindatsubs_3,
+                popuplayertitle: 'sindat — subs',
                 interactive: true,
-    title: 'INS SAGE FURNAS<br />\
-    <img src="styles/legend/INSSAGEFURNAS_5_0.png" /> 23<br />\
-    <img src="styles/legend/INSSAGEFURNAS_5_1.png" /> 28<br />\
-    <img src="styles/legend/INSSAGEFURNAS_5_2.png" /> 29<br />\
-    <img src="styles/legend/INSSAGEFURNAS_5_3.png" /> 30<br />\
-    <img src="styles/legend/INSSAGEFURNAS_5_4.png" /> 31<br />' });
-var format_INS_SAGE_SUL_6 = new ol.format.GeoJSON();
-var features_INS_SAGE_SUL_6 = format_INS_SAGE_SUL_6.readFeatures(json_INS_SAGE_SUL_6, 
+                title: '<img src="styles/legend/sindatsubs_3.png" /> sindat — subs'
+            });
+var format_sindatusi_4 = new ol.format.GeoJSON();
+var features_sindatusi_4 = format_sindatusi_4.readFeatures(json_sindatusi_4, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_INS_SAGE_SUL_6 = new ol.source.Vector({
+var jsonSource_sindatusi_4 = new ol.source.Vector({
     attributions: ' ',
 });
-jsonSource_INS_SAGE_SUL_6.addFeatures(features_INS_SAGE_SUL_6);
-var lyr_INS_SAGE_SUL_6 = new ol.layer.Vector({
+jsonSource_sindatusi_4.addFeatures(features_sindatusi_4);
+cluster_sindatusi_4 = new ol.source.Cluster({
+  distance: 30,
+  source: jsonSource_sindatusi_4
+});
+var lyr_sindatusi_4 = new ol.layer.Vector({
                 declutter: false,
-                source:jsonSource_INS_SAGE_SUL_6, 
-                style: style_INS_SAGE_SUL_6,
-                popuplayertitle: 'INS_SAGE_SUL',
+                source:cluster_sindatusi_4, 
+                style: style_sindatusi_4,
+                popuplayertitle: 'sindat — usi',
                 interactive: true,
-    title: 'INS_SAGE_SUL<br />\
-    <img src="styles/legend/INS_SAGE_SUL_6_0.png" /> 23<br />' });
+    title: 'sindat — usi<br />\
+    <img src="styles/legend/sindatusi_4_0.png" /> UEE<br />\
+    <img src="styles/legend/sindatusi_4_1.png" /> UFV<br />\
+    <img src="styles/legend/sindatusi_4_2.png" /> UHB<br />\
+    <img src="styles/legend/sindatusi_4_3.png" /> UHE<br />\
+    <img src="styles/legend/sindatusi_4_4.png" /> UTE<br />\
+    <img src="styles/legend/sindatusi_4_5.png" /> UTN<br />' });
+var format_Chesf_5 = new ol.format.GeoJSON();
+var features_Chesf_5 = format_Chesf_5.readFeatures(json_Chesf_5, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_Chesf_5 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_Chesf_5.addFeatures(features_Chesf_5);
+var lyr_Chesf_5 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_Chesf_5, 
+                style: style_Chesf_5,
+                popuplayertitle: 'Chesf',
+                interactive: true,
+    title: 'Chesf<br />\
+    <img src="styles/legend/Chesf_5_0.png" /> 23<br />\
+    <img src="styles/legend/Chesf_5_1.png" /> 28<br />\
+    <img src="styles/legend/Chesf_5_2.png" /> 29<br />\
+    <img src="styles/legend/Chesf_5_3.png" /> 30<br />\
+    <img src="styles/legend/Chesf_5_4.png" /> 31<br />' });
+var format_Eletronorte_6 = new ol.format.GeoJSON();
+var features_Eletronorte_6 = format_Eletronorte_6.readFeatures(json_Eletronorte_6, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_Eletronorte_6 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_Eletronorte_6.addFeatures(features_Eletronorte_6);
+var lyr_Eletronorte_6 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_Eletronorte_6, 
+                style: style_Eletronorte_6,
+                popuplayertitle: 'Eletronorte',
+                interactive: true,
+    title: 'Eletronorte<br />\
+    <img src="styles/legend/Eletronorte_6_0.png" /> 23<br />\
+    <img src="styles/legend/Eletronorte_6_1.png" /> 28<br />\
+    <img src="styles/legend/Eletronorte_6_2.png" /> 29<br />\
+    <img src="styles/legend/Eletronorte_6_3.png" /> 31<br />' });
+var format_Eletrosul_7 = new ol.format.GeoJSON();
+var features_Eletrosul_7 = format_Eletrosul_7.readFeatures(json_Eletrosul_7, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_Eletrosul_7 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_Eletrosul_7.addFeatures(features_Eletrosul_7);
+var lyr_Eletrosul_7 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_Eletrosul_7, 
+                style: style_Eletrosul_7,
+                popuplayertitle: 'Eletrosul',
+                interactive: true,
+    title: 'Eletrosul<br />\
+    <img src="styles/legend/Eletrosul_7_0.png" /> 23<br />\
+    <img src="styles/legend/Eletrosul_7_1.png" /> 28<br />\
+    <img src="styles/legend/Eletrosul_7_2.png" /> 29<br />' });
+var format_Furnas_8 = new ol.format.GeoJSON();
+var features_Furnas_8 = format_Furnas_8.readFeatures(json_Furnas_8, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_Furnas_8 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_Furnas_8.addFeatures(features_Furnas_8);
+var lyr_Furnas_8 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_Furnas_8, 
+                style: style_Furnas_8,
+                popuplayertitle: 'Furnas',
+                interactive: true,
+    title: 'Furnas<br />\
+    <img src="styles/legend/Furnas_8_0.png" /> 23<br />\
+    <img src="styles/legend/Furnas_8_1.png" /> 28<br />\
+    <img src="styles/legend/Furnas_8_2.png" /> 29<br />\
+    <img src="styles/legend/Furnas_8_3.png" /> 30<br />\
+    <img src="styles/legend/Furnas_8_4.png" /> 31<br />' });
 var group_SINDAT = new ol.layer.Group({
-                                layers: [lyr_INS_SAGE_ELETRONORTE_3,lyr_INS_SAGE_CHESF_4,lyr_INSSAGEFURNAS_5,lyr_INS_SAGE_SUL_6,],
-                                fold: 'open',
+                                layers: [lyr_sindatsubs_3,lyr_sindatusi_4,],
+                                fold: 'close',
                                 title: 'SINDAT'});
+var group_EPE = new ol.layer.Group({
+                                layers: [lyr_linhas_1,lyr_rede25subs_2,],
+                                fold: 'open',
+                                title: 'EPE'});
 
-lyr_GoogleHybrid_0.setVisible(true);lyr_BRASILREGIOES_1.setVisible(true);lyr_BRASILUF_2.setVisible(true);lyr_INS_SAGE_ELETRONORTE_3.setVisible(true);lyr_INS_SAGE_CHESF_4.setVisible(true);lyr_INSSAGEFURNAS_5.setVisible(true);lyr_INS_SAGE_SUL_6.setVisible(true);
-var layersList = [lyr_GoogleHybrid_0,lyr_BRASILREGIOES_1,lyr_BRASILUF_2,group_SINDAT];
-lyr_BRASILREGIOES_1.set('fieldAliases', {'NM_ESTADO': 'NM_ESTADO', 'NM_REGIAO': 'NM_REGIAO', 'CD_GEOCUF': 'CD_GEOCUF', });
-lyr_BRASILUF_2.set('fieldAliases', {'NM_ESTADO': 'NM_ESTADO', 'NM_REGIAO': 'NM_REGIAO', 'CD_GEOCUF': 'CD_GEOCUF', });
-lyr_INS_SAGE_ELETRONORTE_3.set('fieldAliases', {'sigla': 'sigla', 'site': 'site', 'versao_sage': 'versao_sage', 'field_4': 'field_4', 'field_5': 'field_5', 'fid': 'fid', 'OBJECTID': 'OBJECTID', 'INS_ID': 'INS_ID', 'NOMELONGO': 'NOMELONGO', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SE': 'SE', 'UF': 'UF', 'field_15': 'field_15', 'UF_1': 'UF_1', });
-lyr_INS_SAGE_CHESF_4.set('fieldAliases', {'id': 'id', 'sigla': 'sigla', 'site': 'site', 'versao_sage': 'versao_sage', 'SE': 'SE', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'OBJECTID': 'OBJECTID', 'INS_ID': 'INS_ID', });
-lyr_INSSAGEFURNAS_5.set('fieldAliases', {'versao_sage': 'versao_sage', 'nome_inter': 'nome_inter', 'nome_final': 'nome_final', 'OBJECTID': 'OBJECTID', 'SE': 'SE', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'INS_ID': 'INS_ID', });
-lyr_INS_SAGE_SUL_6.set('fieldAliases', {'sigla': 'sigla', 'site': 'site', 'versao_sage': 'versao_sage', 'site_final': 'site_final', 'fid': 'fid', 'OBJECTID': 'OBJECTID', 'INS_ID': 'INS_ID', 'NOMELONGO': 'NOMELONGO', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'DTPREVISTA': 'DTPREVISTA', 'STR_DTPREVISTA': 'STR_DTPREVISTA', 'DTENTRADA': 'DTENTRADA', 'STR_DTENTRADA': 'STR_DTENTRADA', 'SE': 'SE', 'UF': 'UF', 'NOME': 'NOME', 'MUN': 'MUN', });
-lyr_BRASILREGIOES_1.set('fieldImages', {'NM_ESTADO': 'TextEdit', 'NM_REGIAO': 'TextEdit', 'CD_GEOCUF': 'TextEdit', });
-lyr_BRASILUF_2.set('fieldImages', {'NM_ESTADO': 'TextEdit', 'NM_REGIAO': 'TextEdit', 'CD_GEOCUF': 'TextEdit', });
-lyr_INS_SAGE_ELETRONORTE_3.set('fieldImages', {'sigla': 'TextEdit', 'site': 'TextEdit', 'versao_sage': 'Range', 'field_4': 'TextEdit', 'field_5': 'TextEdit', 'fid': 'Range', 'OBJECTID': 'TextEdit', 'INS_ID': 'TextEdit', 'NOMELONGO': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SE': 'TextEdit', 'UF': 'TextEdit', 'field_15': 'TextEdit', 'UF_1': 'TextEdit', });
-lyr_INS_SAGE_CHESF_4.set('fieldImages', {'id': 'Range', 'sigla': 'TextEdit', 'site': 'TextEdit', 'versao_sage': 'Range', 'SE': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'OBJECTID': 'Range', 'INS_ID': 'TextEdit', });
-lyr_INSSAGEFURNAS_5.set('fieldImages', {'versao_sage': 'Range', 'nome_inter': 'TextEdit', 'nome_final': 'TextEdit', 'OBJECTID': 'Range', 'SE': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'INS_ID': 'TextEdit', });
-lyr_INS_SAGE_SUL_6.set('fieldImages', {'sigla': 'TextEdit', 'site': 'TextEdit', 'versao_sage': 'Range', 'site_final': 'TextEdit', 'fid': 'Range', 'OBJECTID': 'Range', 'INS_ID': 'TextEdit', 'NOMELONGO': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'DTPREVISTA': 'CheckBox', 'STR_DTPREVISTA': 'CheckBox', 'DTENTRADA': 'TextEdit', 'STR_DTENTRADA': 'Range', 'SE': 'TextEdit', 'UF': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', });
-lyr_BRASILREGIOES_1.set('fieldLabels', {'NM_ESTADO': 'no label', 'NM_REGIAO': 'no label', 'CD_GEOCUF': 'no label', });
-lyr_BRASILUF_2.set('fieldLabels', {'NM_ESTADO': 'no label', 'NM_REGIAO': 'no label', 'CD_GEOCUF': 'no label', });
-lyr_INS_SAGE_ELETRONORTE_3.set('fieldLabels', {'sigla': 'inline label - visible with data', 'site': 'inline label - visible with data', 'versao_sage': 'inline label - visible with data', 'field_4': 'hidden field', 'field_5': 'hidden field', 'fid': 'hidden field', 'OBJECTID': 'hidden field', 'INS_ID': 'hidden field', 'NOMELONGO': 'hidden field', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'hidden field', 'SE': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'field_15': 'inline label - visible with data', 'UF_1': 'hidden field', });
-lyr_INS_SAGE_CHESF_4.set('fieldLabels', {'id': 'hidden field', 'sigla': 'inline label - visible with data', 'site': 'inline label - visible with data', 'versao_sage': 'inline label - visible with data', 'SE': 'inline label - visible with data', 'NOME': 'inline label - visible with data', 'MUN': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'OBJECTID': 'hidden field', 'INS_ID': 'hidden field', });
-lyr_INSSAGEFURNAS_5.set('fieldLabels', {'versao_sage': 'inline label - visible with data', 'nome_inter': 'hidden field', 'nome_final': 'inline label - visible with data', 'OBJECTID': 'hidden field', 'SE': 'inline label - visible with data', 'NOME': 'inline label - visible with data', 'MUN': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'INS_ID': 'hidden field', });
-lyr_INS_SAGE_SUL_6.set('fieldLabels', {'sigla': 'inline label - visible with data', 'site': 'inline label - visible with data', 'versao_sage': 'inline label - visible with data', 'site_final': 'hidden field', 'fid': 'hidden field', 'OBJECTID': 'hidden field', 'INS_ID': 'hidden field', 'NOMELONGO': 'hidden field', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'hidden field', 'DTPREVISTA': 'hidden field', 'STR_DTPREVISTA': 'hidden field', 'DTENTRADA': 'hidden field', 'STR_DTENTRADA': 'hidden field', 'SE': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'NOME': 'inline label - visible with data', 'MUN': 'inline label - visible with data', });
-lyr_INS_SAGE_SUL_6.on('precompose', function(evt) {
+lyr_GoogleHybrid_0.setVisible(true);lyr_linhas_1.setVisible(false);lyr_rede25subs_2.setVisible(false);lyr_sindatsubs_3.setVisible(false);lyr_sindatusi_4.setVisible(false);lyr_Chesf_5.setVisible(true);lyr_Eletronorte_6.setVisible(true);lyr_Eletrosul_7.setVisible(true);lyr_Furnas_8.setVisible(true);
+var layersList = [lyr_GoogleHybrid_0,group_EPE,group_SINDAT,lyr_Chesf_5,lyr_Eletronorte_6,lyr_Eletrosul_7,lyr_Furnas_8];
+lyr_linhas_1.set('fieldAliases', {'OBJECTID': 'OBJECTID', 'Nome': 'Nome', 'Agente': 'Agente', 'Tensao': 'Tensao', 'Km': 'Km', 'Ano': 'Ano', 'source': 'source', });
+lyr_rede25subs_2.set('fieldAliases', {'fid': 'fid', 'OBJECTID': 'OBJECTID', 'Nome': 'Nome', 'Agente': 'Agente', 'Ano': 'Ano', 'Tensao': 'Tensao', 'NM_MUNICIP': 'NM_MUNICIP', 'NM_ESTADO': 'NM_ESTADO', 'NM_REGIAO': 'NM_REGIAO', });
+lyr_sindatsubs_3.set('fieldAliases', {'fid': 'fid', 'OBJECTID': 'OBJECTID', 'INS_ID': 'INS_ID', 'NOMELONGO': 'NOMELONGO', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'DTPREVISTA': 'DTPREVISTA', 'STR_DTPREVISTA': 'STR_DTPREVISTA', 'DTENTRADA': 'DTENTRADA', 'STR_DTENTRADA': 'STR_DTENTRADA', 'NM_ESTADO': 'NM_ESTADO', 'NM_REGIAO': 'NM_REGIAO', 'CD_GEOCUF': 'CD_GEOCUF', 'UF': 'UF', 'SE': 'SE', 'NM_MUNICIP': 'NM_MUNICIP', 'CD_GEOCMU': 'CD_GEOCMU', 'TPINS': 'TPINS', 'NOME': 'NOME', });
+lyr_sindatusi_4.set('fieldAliases', {'fid': 'fid', 'OBJECTID': 'OBJECTID', 'INS_ID': 'INS_ID', 'NOM_MODALIDADEOPERUSICONJ': 'NOM_MODALIDADEOPERUSICONJ', 'NOMELONGO': 'NOMELONGO', 'DTPREVISTA': 'DTPREVISTA', 'STR_DTPREVISTA': 'STR_DTPREVISTA', 'DTENTRADA': 'DTENTRADA', 'STR_DTENTRADA': 'STR_DTENTRADA', 'TPUSINA_ID': 'TPUSINA_ID', 'NOME_TPUSINA': 'NOME_TPUSINA', 'NM_MUNICIP': 'NM_MUNICIP', 'SIGLA': 'SIGLA', 'UF': 'UF', 'SE': 'SE', 'NOME': 'NOME', 'NOME2': 'NOME2', });
+lyr_Chesf_5.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
+lyr_Eletronorte_6.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
+lyr_Eletrosul_7.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
+lyr_Furnas_8.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
+lyr_linhas_1.set('fieldImages', {'OBJECTID': 'Range', 'Nome': 'TextEdit', 'Agente': 'TextEdit', 'Tensao': 'TextEdit', 'Km': 'TextEdit', 'Ano': 'Range', 'source': 'TextEdit', });
+lyr_rede25subs_2.set('fieldImages', {'fid': 'TextEdit', 'OBJECTID': 'TextEdit', 'Nome': 'TextEdit', 'Agente': 'TextEdit', 'Ano': 'TextEdit', 'Tensao': 'TextEdit', 'NM_MUNICIP': '', 'NM_ESTADO': '', 'NM_REGIAO': '', });
+lyr_sindatsubs_3.set('fieldImages', {'fid': 'TextEdit', 'OBJECTID': 'Range', 'INS_ID': 'TextEdit', 'NOMELONGO': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'DTPREVISTA': 'TextEdit', 'STR_DTPREVISTA': 'TextEdit', 'DTENTRADA': 'TextEdit', 'STR_DTENTRADA': 'TextEdit', 'NM_ESTADO': 'TextEdit', 'NM_REGIAO': 'TextEdit', 'CD_GEOCUF': 'TextEdit', 'UF': 'TextEdit', 'SE': 'TextEdit', 'NM_MUNICIP': 'TextEdit', 'CD_GEOCMU': 'TextEdit', 'TPINS': 'TextEdit', 'NOME': 'TextEdit', });
+lyr_sindatusi_4.set('fieldImages', {'fid': 'TextEdit', 'OBJECTID': 'Range', 'INS_ID': 'TextEdit', 'NOM_MODALIDADEOPERUSICONJ': 'TextEdit', 'NOMELONGO': 'TextEdit', 'DTPREVISTA': 'TextEdit', 'STR_DTPREVISTA': 'TextEdit', 'DTENTRADA': 'TextEdit', 'STR_DTENTRADA': 'TextEdit', 'TPUSINA_ID': 'TextEdit', 'NOME_TPUSINA': 'TextEdit', 'NM_MUNICIP': 'TextEdit', 'SIGLA': 'TextEdit', 'UF': 'TextEdit', 'SE': 'TextEdit', 'NOME': 'TextEdit', 'NOME2': 'TextEdit', });
+lyr_Chesf_5.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': '', });
+lyr_Eletronorte_6.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': 'TextEdit', });
+lyr_Eletrosul_7.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': 'TextEdit', });
+lyr_Furnas_8.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': 'TextEdit', });
+lyr_linhas_1.set('fieldLabels', {'OBJECTID': 'hidden field', 'Nome': 'no label', 'Agente': 'hidden field', 'Tensao': 'inline label - visible with data', 'Km': 'inline label - visible with data', 'Ano': 'inline label - visible with data', 'source': 'hidden field', });
+lyr_rede25subs_2.set('fieldLabels', {'fid': 'hidden field', 'OBJECTID': 'no label', 'Nome': 'no label', 'Agente': 'inline label - visible with data', 'Ano': 'no label', 'Tensao': 'inline label - visible with data', 'NM_MUNICIP': 'hidden field', 'NM_ESTADO': 'hidden field', 'NM_REGIAO': 'hidden field', });
+lyr_sindatsubs_3.set('fieldLabels', {'fid': 'hidden field', 'OBJECTID': 'hidden field', 'INS_ID': 'hidden field', 'NOMELONGO': 'hidden field', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'no label', 'DTPREVISTA': 'hidden field', 'STR_DTPREVISTA': 'hidden field', 'DTENTRADA': 'hidden field', 'STR_DTENTRADA': 'hidden field', 'NM_ESTADO': 'hidden field', 'NM_REGIAO': 'hidden field', 'CD_GEOCUF': 'hidden field', 'UF': 'inline label - visible with data', 'SE': 'hidden field', 'NM_MUNICIP': 'hidden field', 'CD_GEOCMU': 'hidden field', 'TPINS': 'no label', 'NOME': 'no label', });
+lyr_sindatusi_4.set('fieldLabels', {'fid': 'hidden field', 'OBJECTID': 'hidden field', 'INS_ID': 'inline label - visible with data', 'NOM_MODALIDADEOPERUSICONJ': 'no label', 'NOMELONGO': 'hidden field', 'DTPREVISTA': 'hidden field', 'STR_DTPREVISTA': 'hidden field', 'DTENTRADA': 'hidden field', 'STR_DTENTRADA': 'hidden field', 'TPUSINA_ID': 'inline label - visible with data', 'NOME_TPUSINA': 'no label', 'NM_MUNICIP': 'inline label - visible with data', 'SIGLA': 'hidden field', 'UF': 'no label', 'SE': 'no label', 'NOME': 'hidden field', 'NOME2': 'no label', });
+lyr_Chesf_5.set('fieldLabels', {'versao_sage': 'inline label - visible with data', 'fid': 'hidden field', 'TIPO': 'no label', 'NOME': 'no label', 'MUN': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'no label', 'SIGLA_SINDAT': 'hidden field', 'site': 'inline label - visible with data', 'id_site': 'hidden field', 'EBR': 'no label', });
+lyr_Eletronorte_6.set('fieldLabels', {'versao_sage': 'inline label - always visible', 'fid': 'hidden field', 'TIPO': 'no label', 'NOME': 'no label', 'MUN': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'no label', 'SIGLA_SINDAT': 'hidden field', 'site': 'inline label - visible with data', 'id_site': 'hidden field', 'EBR': 'no label', });
+lyr_Eletrosul_7.set('fieldLabels', {'versao_sage': 'inline label - visible with data', 'fid': 'hidden field', 'TIPO': 'no label', 'NOME': 'no label', 'MUN': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'no label', 'SIGLA_SINDAT': 'hidden field', 'site': 'inline label - visible with data', 'id_site': 'hidden field', 'EBR': 'no label', });
+lyr_Furnas_8.set('fieldLabels', {'versao_sage': 'inline label - visible with data', 'fid': 'hidden field', 'TIPO': 'no label', 'NOME': 'no label', 'MUN': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'no label', 'SIGLA_SINDAT': 'hidden field', 'site': 'inline label - visible with data', 'id_site': 'hidden field', 'EBR': 'no label', });
+lyr_Furnas_8.on('precompose', function(evt) {
     evt.context.globalCompositeOperation = 'normal';
 });

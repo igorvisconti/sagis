@@ -4,15 +4,15 @@ var map = new ol.Map({
     renderer: 'canvas',
     layers: layersList,
     view: new ol.View({
-        extent: [-9880183.135430, -3816505.982099, -2160543.806231, 748433.853541], maxZoom: 28, minZoom: 1, projection: new ol.proj.Projection({
+        extent: [-7347496.075980, -3071112.153325, -3487676.411380, 286033.322396], maxZoom: 28, minZoom: 1, projection: new ol.proj.Projection({
             code: 'EPSG:3857',
-            //extent: [-8236579.214114, -3995440.043858, -3209998.553822, 587688.480803],
+            //extent: [-8086137.334239, -3958460.733413, -3878283.219699, 526757.814764],
             units: 'm'})
     })
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([-9880183.135430, -3816505.982099, -2160543.806231, 748433.853541], map.getSize());
+map.getView().fit([-7347496.075980, -3071112.153325, -3487676.411380, 286033.322396], map.getSize());
 
 ////small screen definition
     var hasTouchScreen = map.getViewport().classList.contains('ol-touch');
@@ -116,8 +116,8 @@ var featureOverlay = new ol.layer.Vector({
     updateWhileInteracting: true // optional, for instant visual feedback
 });
 
-var doHighlight = false;
-var doHover = false;
+var doHighlight = true;
+var doHover = true;
 
 function createPopupField(currentFeature, currentFeatureKeys, layer) {
     var popupText = '';
@@ -448,7 +448,56 @@ var bottomRightContainerDiv = document.getElementById('bottom-right-container')
 
 //title
 
+var Title = new ol.control.Control({
+    element: (() => {
+        var titleElement = document.createElement('div');
+        titleElement.className = 'top-right-title ol-control';
+        titleElement.innerHTML = '<h2 class="project-title">Visão geral das versões do SAGE na Eletrobras</h2>';
+        return titleElement;
+    })(),
+    target: 'top-right-container'
+});
+map.addControl(Title)
+    
 //abstract
+
+var Abstract = new ol.control.Control({
+    element: (() => {
+        var titleElement = document.createElement('div');
+        titleElement.className = 'bottom-left-abstract ol-control';
+        titleElement.id = 'abstract';
+
+        var linkElement = document.createElement('a');
+
+        if (457 > 240) {
+            linkElement.setAttribute("onmouseenter", "showAbstract()");
+            linkElement.setAttribute("onmouseleave", "hideAbstract()");
+            linkElement.innerHTML = 'i';
+
+            window.hideAbstract = function() {
+                linkElement.classList.add("project-abstract");
+                linkElement.classList.remove("project-abstract-uncollapsed");
+                linkElement.innerHTML = 'i';
+            }
+
+            window.showAbstract = function() {
+                linkElement.classList.remove("project-abstract");
+                linkElement.classList.add("project-abstract-uncollapsed");
+                linkElement.innerHTML = 'Este mapa demonstra onde estão e quais as versões das licenças do SAGE no grupo Eletrobras, a partir do cruzamento do cadastro do Cepel com a base de dados georreferenciada SINDAT, disponível online em https://sig.ons.org.br/app/sinmaps/. Os dados dos "sites" cadastrados no Cepel ora puderam ser mapeados com o campo INS_ID do cadastro do SINDAT, ora com o campo NOMELONGO, todos devidamente "parseados", alguns adaptados e outros ainda não identificados. ';
+            }
+
+            hideAbstract();
+        } else {
+            linkElement.classList.add("project-abstract-uncollapsed");
+            linkElement.innerHTML = 'Este mapa demonstra onde estão e quais as versões das licenças do SAGE no grupo Eletrobras, a partir do cruzamento do cadastro do Cepel com a base de dados georreferenciada SINDAT, disponível online em https://sig.ons.org.br/app/sinmaps/. Os dados dos "sites" cadastrados no Cepel ora puderam ser mapeados com o campo INS_ID do cadastro do SINDAT, ora com o campo NOMELONGO, todos devidamente "parseados", alguns adaptados e outros ainda não identificados. ';
+        }
+
+        titleElement.appendChild(linkElement);
+        return titleElement;
+    })(),
+    target: 'bottom-left-container'
+});
+map.addControl(Abstract);
 
 
 //geolocate
@@ -586,7 +635,7 @@ var bottomRightContainerDiv = document.getElementById('bottom-right-container')
     placeholder: "Search an address",
     formatResult: formatResult,
     //url: API_URL + "/search/?",
-    url: url["Nominatim OSM"],
+    url: url["France BAN"],
     position: "topright",
     // ,includePosition: function() {
     //   return ol.proj.transform(
@@ -636,6 +685,12 @@ var bottomRightContainerDiv = document.getElementById('bottom-right-container')
 
 //layerswitcher
 
+var layerSwitcher = new ol.control.LayerSwitcher({
+    tipLabel: "Layers",
+    target: 'top-right-container'
+});
+map.addControl(layerSwitcher);
+    
 
 
 
