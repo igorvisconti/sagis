@@ -4,15 +4,15 @@ var map = new ol.Map({
     renderer: 'canvas',
     layers: layersList,
     view: new ol.View({
-        extent: [-7347496.075980, -3071112.153325, -3487676.411380, 286033.322396], maxZoom: 28, minZoom: 1, projection: new ol.proj.Projection({
+        extent: [-9856378.857969, -7731833.554693, -2136739.528770, 2775980.175961], maxZoom: 28, minZoom: 1, projection: new ol.proj.Projection({
             code: 'EPSG:3857',
-            //extent: [-8086137.334239, -3958460.733413, -3878283.219699, 526757.814764],
+            //extent: [-8236579.214114, -3995440.043858, -3209998.553822, 587688.480803],
             units: 'm'})
     })
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([-7347496.075980, -3071112.153325, -3487676.411380, 286033.322396], map.getSize());
+map.getView().fit([-9856378.857969, -7731833.554693, -2136739.528770, 2775980.175961], map.getSize());
 
 ////small screen definition
     var hasTouchScreen = map.getViewport().classList.contains('ol-touch');
@@ -679,6 +679,18 @@ map.addControl(Abstract);
 
 //layer search
 
+var searchLayer = new SearchLayer({
+    layer: lyr_sindatsubs_3,
+    colName: 'NOME',
+    zoom: 10,
+    collapsed: true,
+    map: map,
+    maxResults: 10,
+});
+map.addControl(searchLayer);
+document.getElementsByClassName('search-layer')[0].getElementsByTagName('button')[0].className += ' fa fa-binoculars';
+document.getElementsByClassName('search-layer-input-search')[0].placeholder = 'Search feature ...';
+    
 
 //scalebar
 

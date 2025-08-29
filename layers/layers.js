@@ -1,5 +1,5 @@
 ol.proj.proj4.register(proj4);
-//ol.proj.get("EPSG:3857").setExtent([-7347496.075980, -3071112.153325, -3487676.411380, 286033.322396]);
+//ol.proj.get("EPSG:3857").setExtent([-9856378.857969, -7731833.554693, -2136739.528770, 2775980.175961]);
 var wms_layers = [];
 
 
@@ -13,47 +13,47 @@ var wms_layers = [];
                 url: 'http://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}'
             })
         });
-var format_linhas_1 = new ol.format.GeoJSON();
-var features_linhas_1 = format_linhas_1.readFeatures(json_linhas_1, 
+var format_BRASILREGIOES_1 = new ol.format.GeoJSON();
+var features_BRASILREGIOES_1 = format_BRASILREGIOES_1.readFeatures(json_BRASILREGIOES_1, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_linhas_1 = new ol.source.Vector({
+var jsonSource_BRASILREGIOES_1 = new ol.source.Vector({
     attributions: ' ',
 });
-jsonSource_linhas_1.addFeatures(features_linhas_1);
-var lyr_linhas_1 = new ol.layer.Vector({
+jsonSource_BRASILREGIOES_1.addFeatures(features_BRASILREGIOES_1);
+var lyr_BRASILREGIOES_1 = new ol.layer.Vector({
                 declutter: false,
-                source:jsonSource_linhas_1, 
-                style: style_linhas_1,
+                source:jsonSource_BRASILREGIOES_1, 
+                style: style_BRASILREGIOES_1,
+                popuplayertitle: 'BRASIL.REGIOES',
+                interactive: false,
+    title: 'BRASIL.REGIOES<br />\
+    <img src="styles/legend/BRASILREGIOES_1_0.png" /> CENTRO-OESTE<br />\
+    <img src="styles/legend/BRASILREGIOES_1_1.png" /> NORDESTE<br />\
+    <img src="styles/legend/BRASILREGIOES_1_2.png" /> NORTE<br />\
+    <img src="styles/legend/BRASILREGIOES_1_3.png" /> SUDESTE<br />\
+    <img src="styles/legend/BRASILREGIOES_1_4.png" /> SUL<br />' });
+var format_linhas_2 = new ol.format.GeoJSON();
+var features_linhas_2 = format_linhas_2.readFeatures(json_linhas_2, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_linhas_2 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_linhas_2.addFeatures(features_linhas_2);
+var lyr_linhas_2 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_linhas_2, 
+                style: style_linhas_2,
                 popuplayertitle: 'linhas',
                 interactive: true,
     title: 'linhas<br />\
-    <img src="styles/legend/linhas_1_0.png" /> 230 kV<br />\
-    <img src="styles/legend/linhas_1_1.png" /> 345 kV<br />\
-    <img src="styles/legend/linhas_1_2.png" /> 440 kV<br />\
-    <img src="styles/legend/linhas_1_3.png" /> 500 kV<br />\
-    <img src="styles/legend/linhas_1_4.png" /> 525 kV<br />\
-    <img src="styles/legend/linhas_1_5.png" /> 600 kV<br />\
-    <img src="styles/legend/linhas_1_6.png" /> 765 kV<br />\
-    <img src="styles/legend/linhas_1_7.png" /> 800 kV<br />' });
-var format_rede25subs_2 = new ol.format.GeoJSON();
-var features_rede25subs_2 = format_rede25subs_2.readFeatures(json_rede25subs_2, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
-var jsonSource_rede25subs_2 = new ol.source.Vector({
-    attributions: ' ',
-});
-jsonSource_rede25subs_2.addFeatures(features_rede25subs_2);
-cluster_rede25subs_2 = new ol.source.Cluster({
-  distance: 30,
-  source: jsonSource_rede25subs_2
-});
-var lyr_rede25subs_2 = new ol.layer.Vector({
-                declutter: false,
-                source:cluster_rede25subs_2, 
-                style: style_rede25subs_2,
-                popuplayertitle: 'rede25 — subs',
-                interactive: true,
-                title: '<img src="styles/legend/rede25subs_2.png" /> rede25 — subs'
-            });
+    <img src="styles/legend/linhas_2_0.png" /> 230 kV<br />\
+    <img src="styles/legend/linhas_2_1.png" /> 345 kV<br />\
+    <img src="styles/legend/linhas_2_2.png" /> 440 kV<br />\
+    <img src="styles/legend/linhas_2_3.png" /> 500 kV<br />\
+    <img src="styles/legend/linhas_2_4.png" /> 525 kV<br />\
+    <img src="styles/legend/linhas_2_5.png" /> 600 kV<br />\
+    <img src="styles/legend/linhas_2_6.png" /> 765 kV<br />\
+    <img src="styles/legend/linhas_2_7.png" /> 800 kV<br />' });
 var format_sindatsubs_3 = new ol.format.GeoJSON();
 var features_sindatsubs_3 = format_sindatsubs_3.readFeatures(json_sindatsubs_3, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
@@ -168,33 +168,33 @@ var lyr_Furnas_8 = new ol.layer.Vector({
     <img src="styles/legend/Furnas_8_4.png" /> 31<br />' });
 var group_SINDAT = new ol.layer.Group({
                                 layers: [lyr_sindatsubs_3,lyr_sindatusi_4,],
-                                fold: 'close',
+                                fold: 'open',
                                 title: 'SINDAT'});
 var group_EPE = new ol.layer.Group({
-                                layers: [lyr_linhas_1,lyr_rede25subs_2,],
+                                layers: [lyr_linhas_2,],
                                 fold: 'open',
                                 title: 'EPE'});
 
-lyr_GoogleHybrid_0.setVisible(true);lyr_linhas_1.setVisible(false);lyr_rede25subs_2.setVisible(false);lyr_sindatsubs_3.setVisible(false);lyr_sindatusi_4.setVisible(false);lyr_Chesf_5.setVisible(true);lyr_Eletronorte_6.setVisible(true);lyr_Eletrosul_7.setVisible(true);lyr_Furnas_8.setVisible(true);
-var layersList = [lyr_GoogleHybrid_0,group_EPE,group_SINDAT,lyr_Chesf_5,lyr_Eletronorte_6,lyr_Eletrosul_7,lyr_Furnas_8];
-lyr_linhas_1.set('fieldAliases', {'OBJECTID': 'OBJECTID', 'Nome': 'Nome', 'Agente': 'Agente', 'Tensao': 'Tensao', 'Km': 'Km', 'Ano': 'Ano', 'source': 'source', });
-lyr_rede25subs_2.set('fieldAliases', {'fid': 'fid', 'OBJECTID': 'OBJECTID', 'Nome': 'Nome', 'Agente': 'Agente', 'Ano': 'Ano', 'Tensao': 'Tensao', 'NM_MUNICIP': 'NM_MUNICIP', 'NM_ESTADO': 'NM_ESTADO', 'NM_REGIAO': 'NM_REGIAO', });
+lyr_GoogleHybrid_0.setVisible(true);lyr_BRASILREGIOES_1.setVisible(false);lyr_linhas_2.setVisible(false);lyr_sindatsubs_3.setVisible(false);lyr_sindatusi_4.setVisible(false);lyr_Chesf_5.setVisible(true);lyr_Eletronorte_6.setVisible(true);lyr_Eletrosul_7.setVisible(true);lyr_Furnas_8.setVisible(true);
+var layersList = [lyr_GoogleHybrid_0,lyr_BRASILREGIOES_1,group_EPE,group_SINDAT,lyr_Chesf_5,lyr_Eletronorte_6,lyr_Eletrosul_7,lyr_Furnas_8];
+lyr_BRASILREGIOES_1.set('fieldAliases', {'NM_ESTADO': 'NM_ESTADO', 'NM_REGIAO': 'NM_REGIAO', 'CD_GEOCUF': 'CD_GEOCUF', 'UF': 'UF', });
+lyr_linhas_2.set('fieldAliases', {'OBJECTID': 'OBJECTID', 'Nome': 'Nome', 'Agente': 'Agente', 'Tensao': 'Tensao', 'Km': 'Km', 'Ano': 'Ano', 'source': 'source', });
 lyr_sindatsubs_3.set('fieldAliases', {'fid': 'fid', 'OBJECTID': 'OBJECTID', 'INS_ID': 'INS_ID', 'NOMELONGO': 'NOMELONGO', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'DTPREVISTA': 'DTPREVISTA', 'STR_DTPREVISTA': 'STR_DTPREVISTA', 'DTENTRADA': 'DTENTRADA', 'STR_DTENTRADA': 'STR_DTENTRADA', 'NM_ESTADO': 'NM_ESTADO', 'NM_REGIAO': 'NM_REGIAO', 'CD_GEOCUF': 'CD_GEOCUF', 'UF': 'UF', 'SE': 'SE', 'NM_MUNICIP': 'NM_MUNICIP', 'CD_GEOCMU': 'CD_GEOCMU', 'TPINS': 'TPINS', 'NOME': 'NOME', });
 lyr_sindatusi_4.set('fieldAliases', {'fid': 'fid', 'OBJECTID': 'OBJECTID', 'INS_ID': 'INS_ID', 'NOM_MODALIDADEOPERUSICONJ': 'NOM_MODALIDADEOPERUSICONJ', 'NOMELONGO': 'NOMELONGO', 'DTPREVISTA': 'DTPREVISTA', 'STR_DTPREVISTA': 'STR_DTPREVISTA', 'DTENTRADA': 'DTENTRADA', 'STR_DTENTRADA': 'STR_DTENTRADA', 'TPUSINA_ID': 'TPUSINA_ID', 'NOME_TPUSINA': 'NOME_TPUSINA', 'NM_MUNICIP': 'NM_MUNICIP', 'SIGLA': 'SIGLA', 'UF': 'UF', 'SE': 'SE', 'NOME': 'NOME', 'NOME2': 'NOME2', });
 lyr_Chesf_5.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
 lyr_Eletronorte_6.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
 lyr_Eletrosul_7.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
 lyr_Furnas_8.set('fieldAliases', {'versao_sage': 'versao_sage', 'fid': 'fid', 'TIPO': 'TIPO', 'NOME': 'NOME', 'MUN': 'MUN', 'UF': 'UF', 'AGE_ID_PRIN': 'AGE_ID_PRIN', 'AGE_PRIN_NOM': 'AGE_PRIN_NOM', 'SIGLA_SINDAT': 'SIGLA_SINDAT', 'site': 'site', 'id_site': 'id_site', 'EBR': 'EBR', });
-lyr_linhas_1.set('fieldImages', {'OBJECTID': 'Range', 'Nome': 'TextEdit', 'Agente': 'TextEdit', 'Tensao': 'TextEdit', 'Km': 'TextEdit', 'Ano': 'Range', 'source': 'TextEdit', });
-lyr_rede25subs_2.set('fieldImages', {'fid': 'TextEdit', 'OBJECTID': 'TextEdit', 'Nome': 'TextEdit', 'Agente': 'TextEdit', 'Ano': 'TextEdit', 'Tensao': 'TextEdit', 'NM_MUNICIP': '', 'NM_ESTADO': '', 'NM_REGIAO': '', });
+lyr_BRASILREGIOES_1.set('fieldImages', {'NM_ESTADO': 'TextEdit', 'NM_REGIAO': 'TextEdit', 'CD_GEOCUF': 'TextEdit', 'UF': 'TextEdit', });
+lyr_linhas_2.set('fieldImages', {'OBJECTID': 'Range', 'Nome': 'TextEdit', 'Agente': 'TextEdit', 'Tensao': 'TextEdit', 'Km': 'TextEdit', 'Ano': 'Range', 'source': 'TextEdit', });
 lyr_sindatsubs_3.set('fieldImages', {'fid': 'TextEdit', 'OBJECTID': 'Range', 'INS_ID': 'TextEdit', 'NOMELONGO': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'DTPREVISTA': 'TextEdit', 'STR_DTPREVISTA': 'TextEdit', 'DTENTRADA': 'TextEdit', 'STR_DTENTRADA': 'TextEdit', 'NM_ESTADO': 'TextEdit', 'NM_REGIAO': 'TextEdit', 'CD_GEOCUF': 'TextEdit', 'UF': 'TextEdit', 'SE': 'TextEdit', 'NM_MUNICIP': 'TextEdit', 'CD_GEOCMU': 'TextEdit', 'TPINS': 'TextEdit', 'NOME': 'TextEdit', });
 lyr_sindatusi_4.set('fieldImages', {'fid': 'TextEdit', 'OBJECTID': 'Range', 'INS_ID': 'TextEdit', 'NOM_MODALIDADEOPERUSICONJ': 'TextEdit', 'NOMELONGO': 'TextEdit', 'DTPREVISTA': 'TextEdit', 'STR_DTPREVISTA': 'TextEdit', 'DTENTRADA': 'TextEdit', 'STR_DTENTRADA': 'TextEdit', 'TPUSINA_ID': 'TextEdit', 'NOME_TPUSINA': 'TextEdit', 'NM_MUNICIP': 'TextEdit', 'SIGLA': 'TextEdit', 'UF': 'TextEdit', 'SE': 'TextEdit', 'NOME': 'TextEdit', 'NOME2': 'TextEdit', });
 lyr_Chesf_5.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': '', });
 lyr_Eletronorte_6.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': 'TextEdit', });
 lyr_Eletrosul_7.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': 'TextEdit', });
 lyr_Furnas_8.set('fieldImages', {'versao_sage': 'Range', 'fid': 'Range', 'TIPO': 'TextEdit', 'NOME': 'TextEdit', 'MUN': 'TextEdit', 'UF': 'TextEdit', 'AGE_ID_PRIN': 'TextEdit', 'AGE_PRIN_NOM': 'TextEdit', 'SIGLA_SINDAT': 'TextEdit', 'site': 'TextEdit', 'id_site': 'Range', 'EBR': 'TextEdit', });
-lyr_linhas_1.set('fieldLabels', {'OBJECTID': 'hidden field', 'Nome': 'no label', 'Agente': 'hidden field', 'Tensao': 'inline label - visible with data', 'Km': 'inline label - visible with data', 'Ano': 'inline label - visible with data', 'source': 'hidden field', });
-lyr_rede25subs_2.set('fieldLabels', {'fid': 'hidden field', 'OBJECTID': 'no label', 'Nome': 'no label', 'Agente': 'inline label - visible with data', 'Ano': 'no label', 'Tensao': 'inline label - visible with data', 'NM_MUNICIP': 'hidden field', 'NM_ESTADO': 'hidden field', 'NM_REGIAO': 'hidden field', });
+lyr_BRASILREGIOES_1.set('fieldLabels', {'NM_ESTADO': 'no label', 'NM_REGIAO': 'no label', 'CD_GEOCUF': 'no label', 'UF': 'no label', });
+lyr_linhas_2.set('fieldLabels', {'OBJECTID': 'hidden field', 'Nome': 'no label', 'Agente': 'hidden field', 'Tensao': 'inline label - visible with data', 'Km': 'inline label - visible with data', 'Ano': 'inline label - visible with data', 'source': 'hidden field', });
 lyr_sindatsubs_3.set('fieldLabels', {'fid': 'hidden field', 'OBJECTID': 'hidden field', 'INS_ID': 'hidden field', 'NOMELONGO': 'hidden field', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'no label', 'DTPREVISTA': 'hidden field', 'STR_DTPREVISTA': 'hidden field', 'DTENTRADA': 'hidden field', 'STR_DTENTRADA': 'hidden field', 'NM_ESTADO': 'hidden field', 'NM_REGIAO': 'hidden field', 'CD_GEOCUF': 'hidden field', 'UF': 'inline label - visible with data', 'SE': 'hidden field', 'NM_MUNICIP': 'hidden field', 'CD_GEOCMU': 'hidden field', 'TPINS': 'no label', 'NOME': 'no label', });
 lyr_sindatusi_4.set('fieldLabels', {'fid': 'hidden field', 'OBJECTID': 'hidden field', 'INS_ID': 'inline label - visible with data', 'NOM_MODALIDADEOPERUSICONJ': 'no label', 'NOMELONGO': 'hidden field', 'DTPREVISTA': 'hidden field', 'STR_DTPREVISTA': 'hidden field', 'DTENTRADA': 'hidden field', 'STR_DTENTRADA': 'hidden field', 'TPUSINA_ID': 'inline label - visible with data', 'NOME_TPUSINA': 'no label', 'NM_MUNICIP': 'inline label - visible with data', 'SIGLA': 'hidden field', 'UF': 'no label', 'SE': 'no label', 'NOME': 'hidden field', 'NOME2': 'no label', });
 lyr_Chesf_5.set('fieldLabels', {'versao_sage': 'inline label - visible with data', 'fid': 'hidden field', 'TIPO': 'no label', 'NOME': 'no label', 'MUN': 'inline label - visible with data', 'UF': 'inline label - visible with data', 'AGE_ID_PRIN': 'hidden field', 'AGE_PRIN_NOM': 'no label', 'SIGLA_SINDAT': 'hidden field', 'site': 'inline label - visible with data', 'id_site': 'hidden field', 'EBR': 'no label', });

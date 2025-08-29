@@ -8,6 +8,8 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
         <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link rel="stylesheet" type="text/css" href="resources/horsey.min.css">
+        <link rel="stylesheet" type="text/css" href="resources/ol-search-layer.min.css">
         <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
         <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
@@ -17,11 +19,11 @@
         }
         .ol-control > * {
             background-color: #f8f8f8!important;
-            color: #444444!important;
+            color: #4169ff!important;
             border-radius: 0px;
         }
         .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
-            color: #444444!important;
+            color: #4169ff!important;
         }
         .search-layer-input-search {
             background-color: #f8f8f8!important;
@@ -57,10 +59,12 @@
         <script>proj4.defs('EPSG:3857','+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs');</script>
         <script src="./resources/functions.js"></script>
         <script src="./resources/ol.js"></script>
+        <script src="resources/horsey.min.js"></script>
+        <script src="resources/ol-search-layer.js"></script>
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="resources/photon-geocoder-autocomplete.min.js"></script>
-        <script src="layers/linhas_1.js"></script><script src="layers/rede25subs_2.js"></script><script src="layers/sindatsubs_3.js"></script><script src="layers/sindatusi_4.js"></script><script src="layers/Chesf_5.js"></script><script src="layers/Eletronorte_6.js"></script><script src="layers/Eletrosul_7.js"></script><script src="layers/Furnas_8.js"></script>
-        <script src="styles/linhas_1_style.js"></script><script src="styles/rede25subs_2_style.js"></script><script src="styles/sindatsubs_3_style.js"></script><script src="styles/sindatusi_4_style.js"></script><script src="styles/Chesf_5_style.js"></script><script src="styles/Eletronorte_6_style.js"></script><script src="styles/Eletrosul_7_style.js"></script><script src="styles/Furnas_8_style.js"></script>
+        <script src="layers/BRASILREGIOES_1.js"></script><script src="layers/linhas_2.js"></script><script src="layers/sindatsubs_3.js"></script><script src="layers/sindatusi_4.js"></script><script src="layers/Chesf_5.js"></script><script src="layers/Eletronorte_6.js"></script><script src="layers/Eletrosul_7.js"></script><script src="layers/Furnas_8.js"></script>
+        <script src="styles/BRASILREGIOES_1_style.js"></script><script src="styles/linhas_2_style.js"></script><script src="styles/sindatsubs_3_style.js"></script><script src="styles/sindatusi_4_style.js"></script><script src="styles/Chesf_5_style.js"></script><script src="styles/Eletronorte_6_style.js"></script><script src="styles/Eletrosul_7_style.js"></script><script src="styles/Furnas_8_style.js"></script>
         <script src="./layers/layers.js" type="text/javascript"></script> 
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
